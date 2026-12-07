@@ -294,6 +294,29 @@ export function createRenderer(canvas) {
     text('The crowd is on its feet', FIELD.width / 2, 436, 22, PALETTE.muted, 'center');
   }
 
+  /**
+   * The title card anchors just under the scoreboard, above the centre spot, so the
+   * kickoff shape and the ball stay visible beneath it: the cover must show the whole game.
+   */
+  function drawTitlePanel(best) {
+    const width = 640;
+    const height = 258;
+    const x = (FIELD.width - width) / 2;
+    const y = PITCH.y + 6;
+    context.fillStyle = PALETTE.panel;
+    roundRect(x, y, width, height, 14);
+    context.fill();
+    context.strokeStyle = PALETTE.panelEdge;
+    context.lineWidth = 2;
+    context.stroke();
+    context.textBaseline = 'alphabetic';
+    text('THE SUNSET DERBY', FIELD.width / 2, y + 70, 44, PALETTE.text, 'center', '800');
+    text('Harbor Reds vs Cliff Blues — a two-minute derby by the harbour.', FIELD.width / 2, y + 118, 20, PALETTE.muted, 'center');
+    text('Pass to shape the move. Press to win it back. Shoot before your legs go.', FIELD.width / 2, y + 150, 20, PALETTE.muted, 'center');
+    text(`Best: Reds scored ${best} in a match.`, FIELD.width / 2, y + 182, 20, PALETTE.muted, 'center');
+    text('Press Space or click to kick off', FIELD.width / 2, y + height - 28, 22, PALETTE.gold, 'center', '700');
+  }
+
   function drawPanel(title, lines, prompt) {
     const height = PANEL.top + lines.length * PANEL.line + PANEL.bottom;
     const x = (FIELD.width - PANEL.width) / 2;
@@ -327,11 +350,7 @@ export function createRenderer(canvas) {
     drawScoreboard(state);
     if (state.phase === PHASE_GOAL) drawGoalBanner(state);
     if (screen === SCREEN_TITLE) {
-      drawPanel(
-        'THE SUNSET DERBY',
-        ['Harbor Reds vs Cliff Blues — a two-minute derby by the harbour.', 'Pass to shape the move. Press to win it back. Shoot before your legs go.', `Best: Reds scored ${best} in a match.`],
-        'Press Space or click to kick off',
-      );
+      drawTitlePanel(best);
     } else if (screen === SCREEN_PAUSED) {
       drawPanel('Paused', ['The derby waits for you.'], 'Press P to resume');
     } else if (screen === SCREEN_OVER) {

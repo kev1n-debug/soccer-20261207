@@ -25,7 +25,8 @@ const seed = Number.isInteger(seedParam) ? seedParam : Math.floor(Math.random() 
 
 const canvas = document.getElementById('game');
 const status = document.getElementById('status');
-const world = createWorld(createRandom(seed));
+const random = createRandom(seed);
+const world = createWorld(random);
 const renderer = createRenderer(canvas);
 
 function readBest() {
@@ -54,7 +55,7 @@ function toLogical(clientX, clientY) {
 }
 
 function runShot(name) {
-  const scene = stageShot(name, world, createRandom(seed));
+  const scene = stageShot(name, world, random);
   const controlled = world.controlledPlayer();
   let painted = 0;
   function paint() {

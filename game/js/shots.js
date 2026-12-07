@@ -33,7 +33,7 @@ function stagePass(world, random) {
     if (world.state.phase === PHASE_FULLTIME) break;
     const ball = world.state.ball;
     const afterFirstGoal = world.state.score.red >= 1;
-    const midPass = ball.flight === 'pass' && ball.flightAge > 0.18 && ball.flightAge < 0.55;
+    const midPass = ball.flight === 'pass' && ball.flightAge > 0.25 && ball.flightAge < 0.5;
     if (afterFirstGoal && midPass && world.state.elapsed > PASS_AFTER) {
       captured = true;
       break;
