@@ -28,6 +28,8 @@ const status = document.getElementById('status');
 const random = createRandom(seed);
 const world = createWorld(random);
 const renderer = createRenderer(canvas);
+// A handle for headless playtests (and nothing else): the world the loop steps.
+window.__sunsetDerby = { world };
 
 function readBest() {
   try {
