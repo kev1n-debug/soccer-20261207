@@ -2,7 +2,7 @@
 // steps (several in a slow frame, none in a fast one), and the renderer paints what is
 // there. The game moves between four screens: title, play, paused and full time.
 //
-// ?seed=N fixes the match. ?shot=kickoff|pass|shot|fulltime (with &seed=N) stages that
+// ?seed=N fixes the match. ?shot=kickoff|pass|shot|goal|fulltime (with &seed=N) stages that
 // scene instead of running the loop, paints it twice and sets window.__shotReady for a
 // screenshot.
 import { BEST_KEY, FIELD, GOAL, PITCH, PITCH_CENTRE, STEP } from './config.js';
